@@ -1,0 +1,14 @@
+{
+  "name": "stopwatch",
+  "display_name": "Stopwatch & Countdown",
+  "version": "1.0.0",
+  "description": "Stopwatch with the last three cumulative laps and a display-only countdown. LEFT/RIGHT: mode; A: start/pause; Y: lap; X: reset (stopwatch only when paused); UP/DOWN: countdown minutes when stopped (1..99); B: exit. Both modes keep their state when switching.",
+  "capabilities": [
+    "display.write",
+    "input.read",
+    "timer",
+    "app.switch"
+  ],
+  "memory_quota": 65536,
+  "min_akiraos_version": "1.7.0"
+}

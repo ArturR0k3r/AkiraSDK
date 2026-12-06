@@ -1,0 +1,14 @@
+{
+  "name": "fortune",
+  "display_name": "Fortune",
+  "version": "1.0.0",
+  "description": "Quote of the day: shows a random quote from a built-in list, picked with the hardware RNG. Press Y for another quote, B to exit.",
+  "capabilities": [
+    "display.write",
+    "input.read",
+    "crypto",
+    "app.switch"
+  ],
+  "memory_quota": 65536,
+  "min_akiraos_version": "1.5.0"
+}

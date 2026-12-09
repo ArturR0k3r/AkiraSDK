@@ -1,0 +1,13 @@
+{
+  "name": "life",
+  "display_name": "Game of Life",
+  "version": "1.0.0",
+  "description": "Conway's Game of Life on a wrap-around grid. While paused: D-pad moves the cursor, Y toggles a cell, X clears the grid. A: run/pause (stops by itself when nothing changes). B: exit.",
+  "capabilities": [
+    "display.write",
+    "input.read",
+    "app.switch"
+  ],
+  "memory_quota": 65536,
+  "min_akiraos_version": "1.7.0"
+}

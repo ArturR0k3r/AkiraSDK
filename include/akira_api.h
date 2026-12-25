@@ -1750,6 +1750,26 @@ extern int rf_raw_replay(const void *buf, uint32_t len,
 #define AKIRA_MESH_ROLE_GATEWAY      1
 #define AKIRA_MESH_ROLE_PROVISIONER  2
 
+/* TDMA roles and the "pick a slot for me" value. */
+#define AKIRA_MESH_TDMA_NODE         0
+#define AKIRA_MESH_TDMA_HOST         1   /* defines the cycle; one per network */
+#define AKIRA_MESH_TDMA_SLOT_AUTO    0xFF
+
+/**
+ * @brief Run the next mesh_init() on the TDMA MAC instead of CSMA.
+ *
+ * Required capability: "mesh.config". Forgotten when the mesh session ends.
+ *
+ * @param role       AKIRA_MESH_TDMA_*.
+ * @param slot_count Host only: slots per cycle, 1..32 (8 is the OS default).
+ * @param slot_ms    Host only: slot length; must fit a full frame (300 is the
+ *                   OS default), else mesh_init() returns -EINVAL.
+ * @param slot       Fixed slot index, or AKIRA_MESH_TDMA_SLOT_AUTO.
+ * @return 0, -EPERM, -EALREADY with a live session, -EINVAL out of range.
+ */
+extern int mesh_set_tdma(int role, int slot_count, int slot_ms, int slot)
+    __attribute__((import_module("env"), import_name("mesh_set_tdma")));
+
 /**
  * Discovered-node record returned by mesh_get_nodes().
  * Layout mirrors akira_mesh_node_info_t on the host (52 bytes, LE).
